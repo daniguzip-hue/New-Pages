@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HydraLife | Bebidas Hidratantes Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f5fbff;
+    color:#333;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1rem 8%;
+    background:white;
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+    position:fixed;
+    width:100%;
+    z-index:1000;
+}
+
+nav h2{
+    color:#00aaff;
+    font-weight:700;
+}
+
+nav .contact-number{
+    font-weight:600;
+    color:#007acc;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,170,255,0.75), rgba(0,200,255,0.6)),
+    url('https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1400&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:0 2rem;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:1rem;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:2rem;
+}
+
+.btn{
+    padding:0.9rem 2rem;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    background:white;
+    color:#00aaff;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#007acc;
+    color:white;
+}
+
+/* SECTION */
+.section{
+    padding:5rem 10%;
+    text-align:center;
+}
+
+.section h2{
+    font-size:2.2rem;
+    margin-bottom:2rem;
+    color:#007acc;
+}
+
+/* FORM */
+.form-box{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:2rem;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.form-group{
+    margin-bottom:1rem;
+    text-align:left;
+}
+
+.form-group label{
+    font-weight:500;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:0.8rem;
+    margin-top:0.4rem;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+footer{
+    text-align:center;
+    padding:2rem;
+    background:white;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:15px 18px;
+    border-radius:50%;
+    font-size:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    text-decoration:none;
+}
+
+.whatsapp-float:hover{
+    background:#1ebe5d;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>HydraLife</h2>
+    <div class="contact-number">
+        📞 Consultas: +593 999 999 999
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Hidratación Premium para tu Rendimiento</h1>
+        <p>Electrolitos naturales, energía y frescura en cada botella.</p>
+        <a href="#contacto"><button class="btn">Solicitar Información</button></a>
+    </div>
+</section>
+
+<section class="section" id="contacto">
+    <h2>Contáctanos</h2>
+
+    <div class="form-box">
+        <form id="formulario">
+            
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label>Correo</label>
+                <input type="email" id="correo" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mensaje</label>
+                <textarea id="mensaje" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width:100%;">
+                Enviar Consulta
+            </button>
+
+        </form>
+    </div>
+</section>
+
+<footer>
+    © 2026 HydraLife | Bebidas Hidratantes Premium
+</footer>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a class="whatsapp-float"
+   href="https://wa.me/593999999999"
+   target="_blank">
+   💬
+</a>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    var nombre = document.getElementById("nombre").value;
+    var correo = document.getElementById("correo").value;
+    var mensaje = document.getElementById("mensaje").value;
+
+    var numero = "593999999999"; // 👈 CAMBIA AQUÍ TU NÚMERO
+
+    var texto = "Hola, quiero información sobre HydraLife.%0A%0A" +
+                "Nombre: " + nombre + "%0A" +
+                "Correo: " + correo + "%0A" +
+                "Mensaje: " + mensaje;
+
+    window.open("https://wa.me/" + numero + "?text=" + texto, "_blank");
+});
+</script>
+
+</body>
+</html>
